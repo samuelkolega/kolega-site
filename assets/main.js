@@ -27,8 +27,6 @@ if (form) {
       const data = new FormData(form);
       const body = new URLSearchParams();
       for (const [k, v] of data.entries()) body.append(k, v);
-      // Netlify form name must be encoded too
-      body.append('form-name', form.getAttribute('name') || 'quote');
 
       const res = await fetch('/', {
         method: 'POST',
@@ -37,9 +35,6 @@ if (form) {
       });
 
       if (res.ok) {
-        toggle(ok, true); toggle(err, false);
-        form.reset();
-        // Also navigate to success page for a clean UX
         window.location.assign('/success.html');
       } else {
         throw new Error('Network error');
